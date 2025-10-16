@@ -1,0 +1,10 @@
+# WARNING: For lab use only. This playbook assumes WinRM connectivity to the Windows DC is configured.
+- name: Create weak domain user (lab only)
+  hosts: dc
+  gather_facts: false
+  tasks:
+    - name: Create domain user "testuser" with weak password
+      win_domain_user:
+        name: "testuser"
+        password: "P@ssw0rd123"
+        state: present

@@ -1,0 +1,30 @@
+# Vagrantfile - ADLabBuilder scaffold (lab only)
+Vagrant.configure("2") do |config|
+  # --- Domain Controller (Windows) - placeholder ---
+  config.vm.define "dc" do |dc|
+    dc.vm.box = "your/windows-server-box"   # <- replace with a valid Windows box
+    dc.vm.hostname = "dc.lab.local"
+    dc.vm.network "private_network", ip: "192.168.56.10"
+    dc.vm.provider "virtualbox" do |vb|
+      vb.memory = 4096
+      vb.cpus = 2
+    end
+    # provisioner to run ansible on Windows (placeholder)
+  end
+
+  # --- Attacker (Kali-like) ---
+  config.vm.define "kali" do |kali|
+    kali.vm.box = "generic/debian11"
+    kali.vm.hostname = "kali.lab.local"
+    kali.vm.network "private_network", ip: "192.168.56.20"
+    kali.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 1
+    end
+    # sync ansible ops folder
+    kali.vm.provision "shell", inline: <<-SHELL
+      apt-get update
+      apt-get install -y python3 python3-pip unzip nmap
+    SHELL
+  end
+end

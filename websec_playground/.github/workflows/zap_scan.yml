@@ -1,0 +1,27 @@
+name: ZAP Baseline Scan
+
+on:
+  push:
+    paths:
+      - 'websec_playground/**'
+
+jobs:
+  zap_scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Install dependencies
+        run: |
+          pip install -r websec_playground/requirements.txt
+      - name: Start app in background
+        run: |
+          python3 websec_playground/app.py &
+          sleep 3
+      - name: Run ZAP baseline scan
+        uses: zaproxy/zap-baseline@v0.9.0
+        with:
+          target: 'http://localhost:5000'
